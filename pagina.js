@@ -1,47 +1,43 @@
-(()=>{
-const raiz=document.documentElement,q=s=>document.querySelector(s),todos=s=>[...document.querySelectorAll(s)],lim=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
-const parado=matchMedia('(prefers-reduced-motion:reduce)').matches,largo=matchMedia('(min-width:760px) and (min-aspect-ratio:1/1)');
-const abre=q('.abre'),foto=q('.foto'),tela=q('.porta'),x=tela.getContext('2d');
-/* ---- a porta: enquanto a página chega ela abre uma fresta, na medida do que já carregou; depois abre inteira */
-const PC=[0,2,5,9,14,20,27,34,41,48,55,62,69,75,81,86,89,91],CEL=[0,2,5,9,14,20,27,34,41,48,55,61,67,72,77,81,85,88,90,91];
-let pc,ang,fotos,atual=0,mostra=-1;
-const carrega=u=>new Promise(ok=>{const i=new Image;i.onload=()=>i.decode().then(()=>ok(i),()=>ok(i));i.onerror=()=>ok(null);i.src=u});
-let feitos=0,total=1;const conta=p=>{total++;return Promise.resolve(p).catch(()=>{}).then(r=>{feitos++;return r})};
-function prepara(){pc=largo.matches;ang=pc?PC:CEL;fotos=ang.map(()=>null);return ang.map((_,k)=>()=>carrega(`img/${pc?'p':'c'}/${String(k).padStart(2,'0')}.webp`).then(i=>fotos[k]=i))}
-function mede(){const W=abre.clientWidth,H=abre.clientHeight,d=Math.min(devicePixelRatio||1,2);tela.width=W*d;tela.height=H*d;tela.style.cssText+=`;width:${W}px;height:${H}px`;mostra=-1;desenha(atual)}
-function desenha(a){atual=a;let k=0,m=1e9;ang.forEach((g,i)=>{if(fotos[i]&&Math.abs(g-a)<m){m=Math.abs(g-a);k=i}});const i=fotos[k];if(!i||k===mostra)return;mostra=k;const W=tela.width,H=tela.height,s=Math.max(W/i.width,H/i.height);x.clearRect(0,0,W,H);x.drawImage(i,(W-i.width*s)/2,0,i.width*s,i.height*s)}
-const quadro=()=>new Promise(requestAnimationFrame);
-async function chega(){
- const lista=prepara();mede();
- if(!raiz.classList.contains('carrega')){await lista[lista.length-1]();desenha(91);return}
- let volta=false;try{volta=!!sessionStorage.getItem('rejane');sessionStorage.setItem('rejane',1)}catch{}
- const trava=e=>e.preventDefault();addEventListener('wheel',trava,{passive:false});addEventListener('touchmove',trava,{passive:false});
- const solta=()=>{raiz.classList.remove('carrega','fresta');q('meta[name=theme-color]').content='#efe3d3';removeEventListener('wheel',trava);removeEventListener('touchmove',trava);rola()};
- const fim=setTimeout(()=>{solta();if(!fotos[fotos.length-1])tela.style.display='none'},9000);
- await conta(lista[0]());desenha(0);
- conta(document.fonts?Promise.all(['20px Marcellus','18px Tenor'].map(f=>document.fonts.load(f))):0);
- const chegou=conta(foto.complete?foto.decode():new Promise(r=>{foto.onload=foto.onerror=r}).then(()=>foto.decode()));
- if(parado||volta){const k=lista.length-1;conta(lista[k]());if(!parado)for(const i of[3,6,9,12,15])conta(lista[i]())}else lista.slice(1).forEach(f=>conta(f()));
- total--;
- const t0=performance.now(),minimo=parado||volta?300:1100;let v=0,ant=t0;
- while(true){const t=await quadro();if(!raiz.classList.contains('carrega'))return;v=Math.min(t-t0>6000?1:feitos/total,v+Math.max(0,t-ant)/minimo);ant=t;if(!parado){desenha(9*v);if(atual>1)raiz.classList.add('fresta')}if(v>=1)break}
- raiz.classList.add('fresta');
- if(parado)desenha(91);else{const dur=volta?650:1150,t1=performance.now();for(;;){const p=lim((await quadro()-t1)/dur);desenha(9+82*(p<.5?4*p**3:1-(2-2*p)**3/2));if(p>=1)break}}
- clearTimeout(fim);solta();
+(() => {
+const H = document.documentElement, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* chegada: o fio risca, a sombra sai. Nunca trava a rolagem e nunca passa de 2,4 s */
+if (H.classList.contains('chega')) {
+  const im = $('.abre img'), minimo = new Promise(r => setTimeout(r, 1150)), foto = im.decode ? im.decode().catch(() => {}) : Promise.resolve();
+  Promise.race([Promise.all([minimo, foto]), new Promise(r => setTimeout(r, 2400))]).then(() => H.classList.remove('chega'));
 }
-/* ---- entrar pela porta, abrir o corredor e acender a frase */
-const trilho=q(".trilho"),vaos=trilho.getElementsByClassName("vao"),frase=q('blockquote');
-frase.innerHTML=frase.textContent.split(' ').map(p=>`<span>${p}</span>`).join(' ');const palavras=[...frase.children];
-let espera=0;const pede=()=>{espera||(espera=requestAnimationFrame(rola))};
-function rola(){espera=0;const H=innerHeight,W=innerWidth,y=scrollY,A=abre.clientHeight;
- if(!parado&&y<A*1.1&&!raiz.classList.contains('carrega')){const p=lim(y/A);tela.style.transform=`scale(${1+p*(pc?1.1:.55)})`;foto.style.transform=`translateY(${y*.22}px)`}
- const c=trilho.getBoundingClientRect();if(c.top<H&&c.bottom>0||parado){const cabe=largo.matches;[...vaos].forEach((e,i)=>{const r=e.getBoundingClientRect(),v=lim((H*.9-r.top-r.height*.5)/(H*.36)),p=parado?1:cabe?lim(v*2.3-i*.32):Math.min(v,lim((W*.99-r.left-r.width/2)/(W*.42)));e.style.setProperty('--a',(p*p*(3-2*p)).toFixed(4))})}
- const f=frase.getBoundingClientRect();if(f.top<H&&f.bottom>0){const p=parado?1:lim((H*.88-f.top)/(H*.46));palavras.forEach((e,i)=>e.style.setProperty('--o',lim(p*(palavras.length+3)-i).toFixed(2)))}}
-addEventListener('scroll',pede,{passive:true});trilho.addEventListener('scroll',pede,{passive:true});
-let largura=innerWidth;addEventListener('resize',()=>{if(largo.matches!==pc){prepara().slice(-1)[0]().then(mede)}else if(innerWidth!==largura||pc)mede();largura=innerWidth;pede()});
-const olho=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('v');olho.unobserve(e.target)}}),{rootMargin:'0px 0px -14% 0px'});todos('h2').forEach(e=>olho.observe(e));
-/* ---- a campainha toca e depois abre a conversa */
-let som;function toca(){try{som=som||new(window.AudioContext||window.webkitAudioContext);som.resume();const m=som.createGain();m.gain.value=.22;m.connect(som.destination);[[659.3,0],[523.3,.42]].forEach(([f,d])=>[[1,1],[2.76,.32],[5.4,.1]].forEach(([h,v])=>{const o=som.createOscillator(),g=som.createGain(),t=som.currentTime+d+.01;o.frequency.value=f*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+1.5/h);o.connect(g).connect(m);o.start(t);o.stop(t+1.6)}))}catch{}}
-q('.campainha').addEventListener('click',e=>{const a=e.currentTarget;a.classList.add('toca');setTimeout(()=>a.classList.remove('toca'),180);toca();if(self!==top||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();setTimeout(()=>location.href=a.href,950)});
-chega();rola();
+
+/* uma escolha aberta por vez */
+const ds = $$('details'); ds.forEach(d => d.addEventListener('toggle', () => { if (d.open) ds.forEach(o => { if (o !== d) o.open = false; }); }));
+
+/* a frase acende palavra por palavra */
+const bq = $('.frase blockquote'); bq.innerHTML = bq.textContent.trim().split(/\s+/).map(p => `<span>${p}</span>`).join(' '); const ps = $$('.frase span'); let acesas = -1;
+
+/* o fio da trajetoria: desenhado uma vez, revelado so com deslocamento */
+const fio = $('.fio'), rev = $('.revela'), den = $('.revela>div'), pt = $('.ponto'), it = $$('.fio li'); let tab = [], FH = 0, nos = [], topoFio = 0, topoBq = 0, altBq = 1, V = innerHeight;
+function desenha() {
+  V = innerHeight; const cel = matchMedia('(max-width:860px),(max-aspect-ratio:1/1)').matches, L = cel ? 46 : 110; FH = fio.offsetHeight; nos = it.map(l => l.offsetTop + l.querySelector('b').offsetHeight * .5);
+  const X = nos.map((_, i) => i % 2 ? L * .86 : L * .14); let d = `M${L / 2} 0 C${L / 2} ${nos[0] * .6} ${X[0]} ${nos[0] * .4} ${X[0]} ${nos[0]}`;
+  for (let i = 1; i < nos.length; i++) { const m = (nos[i] - nos[i - 1]) * .5; d += ` C${X[i - 1]} ${nos[i - 1] + m} ${X[i]} ${nos[i] - m} ${X[i]} ${nos[i]}`; }
+  $$('.fio svg').forEach(s => { s.setAttribute('viewBox', `0 0 ${L} ${FH}`); s.style.height = FH + 'px'; s.firstElementChild.setAttribute('d', d); });
+  const c = $('.fio path'), T = c.getTotalLength(), n = Math.ceil(T / 6); tab = []; for (let i = 0; i <= n; i++) { const q = c.getPointAtLength(T * i / n); tab.push([q.x, q.y]); }
+  const y = scrollY; topoFio = fio.getBoundingClientRect().top + y; topoBq = bq.getBoundingClientRect().top + y; altBq = bq.offsetHeight; passo();
+}
+let aceso = -1; const foto = $('.abre picture');
+function passo() {
+  const y = scrollY;
+  if (y < V && !calmo) foto.style.transform = `translate3d(0,${(y * .16).toFixed(1)}px,0)`;
+  const k = Math.round(Math.max(0, Math.min(1, (y + V * .82 - topoBq) / (altBq + V * .28))) * ps.length);
+  if (k !== acesas) { ps.forEach((s, i) => s.classList.toggle('on', i < k)); acesas = k; }
+  const fim = nos[nos.length - 1] || 0, p = calmo ? fim : Math.max(0, Math.min(fim, y + V * .62 - topoFio));
+  if (topoFio < y + V * 1.3 && topoFio + FH > y - V * .3) {
+    rev.style.transform = `translate3d(0,${(p - FH).toFixed(1)}px,0)`; den.style.transform = `translate3d(0,${(FH - p).toFixed(1)}px,0)`;
+    let a = 0, b = tab.length - 1; while (a < b) { const m = (a + b) >> 1; tab[m][1] < p ? a = m + 1 : b = m; } pt.style.transform = `translate3d(${tab[a][0].toFixed(1)}px,${p.toFixed(1)}px,0)`;
+  }
+  let n = 0; while (n < nos.length && nos[n] <= p + 8) n++; if (n !== aceso) { it.forEach((l, i) => l.classList.toggle('on', i < n)); aceso = n; }
+}
+let ped = 0; addEventListener('scroll', () => { if (!ped) { ped = 1; requestAnimationFrame(() => { ped = 0; passo(); }); } }, { passive: true });
+let W = innerWidth; addEventListener('resize', () => { if (innerWidth !== W || Math.abs(innerHeight - V) > 140) { W = innerWidth; desenha(); } });
+new ResizeObserver(() => desenha()).observe(document.body);
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(desenha); addEventListener('load', desenha);
 })();
