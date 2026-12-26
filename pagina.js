@@ -7,9 +7,6 @@ if (H.classList.contains('chega')) {
   Promise.race([Promise.all([minimo, foto]), new Promise(r => setTimeout(r, 2400))]).then(() => H.classList.remove('chega'));
 }
 
-/* uma escolha aberta por vez */
-const ds = $$('details'); ds.forEach(d => d.addEventListener('toggle', () => { if (d.open) ds.forEach(o => { if (o !== d) o.open = false; }); }));
-
 /* o Rio passa de lado enquanto a pagina desce: so deslocamento */
 const rio = $('.rio'); let camadas = [], sobraRio = 0, topoRio = 0, altRio = 1;
 function medeRio() { const p = $$('.pan').find(e => getComputedStyle(e).display !== 'none'); camadas = [p.children[0], p.children[1]]; sobraRio = Math.max(0, camadas[1].offsetWidth - innerWidth); topoRio = rio.getBoundingClientRect().top + scrollY; altRio = rio.offsetHeight; }

@@ -1,6 +1,6 @@
-@font-face{font-family:N;src:url(f/n.woff2) format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:N;src:url(f/ni.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
-@font-face{font-family:A;src:url(f/a.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:N;src:url(f/n2.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:N;src:url(f/ni2.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:A;src:url(f/a4.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--noite:#1e160f;--marfim:#f6eee3;--ouro:#e0b777;--ouro2:#c8965a;--tom:#b88f6f;--lado:clamp(24px,7vw,120px);--sai:cubic-bezier(.2,.7,.1,1)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{background:var(--noite);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -50,20 +50,37 @@ h2{font-size:clamp(42px,6vw,92px)}
 @media(max-width:860px),(max-aspect-ratio:1/1){.rio{--h:clamp(300px,41svh,430px)}.pg{display:none}.pc{display:block}}
 
 /* por onde comecar */
-.escolhe{padding:clamp(44px,5vw,84px) var(--lado) clamp(80px,10vw,150px)}
+.escolhe{overflow-x:clip;padding:clamp(44px,5vw,84px) var(--lado) clamp(80px,10vw,150px)}
 .escolhe h2{max-width:12em}
-.escolhe ul{list-style:none;margin-top:clamp(30px,4vw,60px)}
-.escolhe li{position:relative}
-.escolhe li::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,var(--ouro2),#c8965a33 60%,#c8965a00)}
-summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:22px 0 20px;font:300 clamp(29px,3.7vw,56px)/1.08 N,Georgia,serif;letter-spacing:-.018em;transition:color .35s,transform .5s var(--sai);-webkit-tap-highlight-color:transparent}
-summary::-webkit-details-marker{display:none}
-summary svg{flex:none;width:30px;height:18px;fill:none;stroke:var(--ouro);stroke-width:1.4;stroke-linecap:round;transition:transform .55s var(--sai)}
-details[open] summary{color:var(--ouro)}details[open] summary svg{transform:scaleY(-1)}
-@media(hover:hover){summary:hover{color:var(--ouro);transform:translateX(10px)}}
-details>div{padding:0 0 30px;max-width:36em}
-details[open]>div{animation:surge .7s var(--sai)}
-details p{margin-bottom:10px;color:#e9ddcd}
-@keyframes surge{from{opacity:0;transform:translateY(-10px)}}
+.links{list-style:none;margin-top:clamp(30px,3.6vw,54px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(36px,5vw,90px)}
+.links li{position:relative;min-width:0}
+.links li::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,var(--ouro2),#c8965a33 60%,#c8965a00)}
+.links a{position:relative;display:flex;align-items:center;min-height:196px;padding:18px 0;-webkit-tap-highlight-color:transparent}
+.links img{position:absolute;right:0;top:1px;width:62%;height:calc(100% - 1px);object-fit:cover;object-position:50% 30%;
+ -webkit-mask-image:radial-gradient(50% 60% at 50% 50%,#000 24%,#000d 40%,#0009 56%,#0004 74%,#0001 89%,#0000),linear-gradient(#0000,#000 26%,#000 70%,#0000);-webkit-mask-composite:source-in;
+ mask-image:radial-gradient(50% 60% at 50% 50%,#000 24%,#000d 40%,#0009 56%,#0004 74%,#0001 89%,#0000),linear-gradient(#0000,#000 26%,#000 70%,#0000);mask-composite:intersect;transition:transform .9s var(--sai)}
+.links div{position:relative;width:56%;text-shadow:0 0 22px var(--noite),0 0 8px var(--noite);transition:transform .5s var(--sai)}
+.links b{display:block;font:300 clamp(29px,2.7vw,42px)/1.04 N,Georgia,serif;letter-spacing:-.018em;text-wrap:balance;transition:color .35s}
+.links span{display:block;margin-top:8px;font-size:17px;line-height:1.38;color:#e9ddcd}
+.links .mentoria{grid-column:1/-1}
+.links .mentoria a{min-height:330px}
+.links .mentoria img{width:470px;right:6%;object-position:50% 40%}
+.links .mentoria div{width:50%}
+.links .mentoria b{font-size:clamp(46px,5.4vw,86px);line-height:.98}
+.links .mentoria span{font-size:clamp(18px,1.4vw,21px);max-width:23em}
+.links .v img{width:54%;right:4%;object-position:50% 42%}.links .v1 img{object-position:50% 62%}.links .youtube img{object-position:14% 50%}.links img.livre{object-position:50% 32%}
+.links .v a::after{content:"";position:absolute;right:0;top:50%;width:54px;height:54px;margin-top:-27px;border:1.35px solid var(--ouro);border-radius:50%;background:#1e160f80 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54'%3E%3Cpath d='M22 18.5V35.5L36 27Z' fill='none' stroke='%23f6eee3' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.links a:active b{color:var(--ouro)}
+@media(hover:hover){.links a:hover b{color:var(--ouro)}.links a:hover div{transform:translateX(8px)}.links a:hover img{transform:scale(1.025)}}
+@media(max-width:860px),(max-aspect-ratio:1/1){
+ .links{grid-template-columns:1fr;gap:0}
+ .links a{min-height:134px;padding:15px 0}.links img{width:68%;right:calc(var(--lado)*-1)}.links div{width:60%}.links .v img{width:58%;right:0}.links .v div{width:55%}
+ .links li:not(.v) img{-webkit-mask-image:radial-gradient(58% 60% at 58% 50%,#000 24%,#000d 40%,#0009 56%,#0004 74%,#0001 89%,#0000),linear-gradient(#0000,#000 26%,#000 70%,#0000);mask-image:radial-gradient(58% 60% at 58% 50%,#000 24%,#000d 40%,#0009 56%,#0004 74%,#0001 89%,#0000),linear-gradient(#0000,#000 26%,#000 70%,#0000)}
+ .links b{font-size:28px}.links span{font-size:16px;margin-top:6px}
+ .links .mentoria a{min-height:232px}.links .mentoria img{width:78%;right:calc(var(--lado)*-2.2)}.links .mentoria div{width:56%}.links .mentoria b{font-size:min(12.6vw,72px)}.links .mentoria.longo b{font-size:36px}.links .mentoria span{font-size:17px}
+ .links .v b{font-size:24px}
+ .links .v a::after{right:-6px;width:46px;height:46px;margin-top:-23px;background-size:100%}
+}
 
 /* a frase, na luz */
 .frase{position:relative;background:radial-gradient(46% 78% at 76% 66%,#c9a07e,#bd9372 58%,var(--tom));color:#1e120a;border-radius:50%/clamp(40px,7vw,110px);overflow:hidden;display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);align-items:end}
