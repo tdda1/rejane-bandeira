@@ -1,0 +1,26 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="only light"><meta name="theme-color" content="#1e160f">
+<title>Painel · Rejane Bandeira</title>
+<meta name="description" content="Onde a Rejane troca os textos, as fotos e os links da página.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://tdda1.github.io/rejane-bandeira/painel/">
+<meta property="og:title" content="Área administrativa · Rejane Bandeira">
+<meta property="og:description" content="Onde a Rejane troca os textos, as fotos e os links da página.">
+<meta property="og:image" content="https://tdda1.github.io/rejane-bandeira/img/link.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rejane Bandeira sorri, com luz dourada no rosto">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icone.png">
+<link rel="preload" href="../f/n.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../f/a.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="painel.css">
+</head><body class="fora">
+<section id="entrar"><picture><source media="(max-aspect-ratio:4/5)" srcset="../img/abre-cel.webp"><img src="../img/abre-pc.webp" alt=""></picture><div><h1>Sua página, Rejane.</h1><p>Troque textos, fotos e links quando quiser.</p><button class="cheio" id="abrir" type="button">Entrar</button><small>Demonstração: o que você mudar aparece só neste aparelho. Na versão final, a entrada é com e‑mail e senha.</small></div></section>
+<div id="painel" hidden>
+<nav id="lista" aria-label="O que você pode mudar"><header><h1>O que você quer mudar?</h1><p class="nota" role="status"></p><a class="fio" href="#ver">Ver a página</a></header><div id="itens"></div><button class="fio" id="volta-tudo" type="button" hidden>Desfazer todas as mudanças</button></nav>
+<main id="ficha"></main>
+</div>
+<section id="ver" hidden aria-label="Sua página"><header><button class="fio" id="fecha-ver" type="button">Voltar ao painel</button></header></section>
+<dialog id="pergunta"><h2></h2><p></p><div></div></dialog>
+<script src="painel.js"></script>
+</body></html>
